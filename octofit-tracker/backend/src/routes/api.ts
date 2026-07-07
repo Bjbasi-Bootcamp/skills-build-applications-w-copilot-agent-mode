@@ -3,52 +3,52 @@ import { Activity, LeaderboardEntry, Team, User, Workout } from '../models/index
 
 const router = express.Router();
 
-router.get('/users/', async (_req, res) => {
+router.get(['/users', '/users/'], async (_req, res) => {
   const users = await User.find().lean();
   res.json(users);
 });
 
-router.post('/users/', async (req, res) => {
+router.post(['/users', '/users/'], async (req, res) => {
   const user = await User.create(req.body);
   res.status(201).json(user);
 });
 
-router.get('/teams/', async (_req, res) => {
+router.get(['/teams', '/teams/'], async (_req, res) => {
   const teams = await Team.find().lean();
   res.json(teams);
 });
 
-router.post('/teams/', async (req, res) => {
+router.post(['/teams', '/teams/'], async (req, res) => {
   const team = await Team.create(req.body);
   res.status(201).json(team);
 });
 
-router.get('/activities/', async (_req, res) => {
+router.get(['/activities', '/activities/'], async (_req, res) => {
   const activities = await Activity.find().lean();
   res.json(activities);
 });
 
-router.post('/activities/', async (req, res) => {
+router.post(['/activities', '/activities/'], async (req, res) => {
   const activity = await Activity.create(req.body);
   res.status(201).json(activity);
 });
 
-router.get('/leaderboard/', async (_req, res) => {
+router.get(['/leaderboard', '/leaderboard/'], async (_req, res) => {
   const entries = await LeaderboardEntry.find().sort({ score: -1 }).lean();
   res.json(entries);
 });
 
-router.post('/leaderboard/', async (req, res) => {
+router.post(['/leaderboard', '/leaderboard/'], async (req, res) => {
   const entry = await LeaderboardEntry.create(req.body);
   res.status(201).json(entry);
 });
 
-router.get('/workouts/', async (_req, res) => {
+router.get(['/workouts', '/workouts/'], async (_req, res) => {
   const workouts = await Workout.find().lean();
   res.json(workouts);
 });
 
-router.post('/workouts/', async (req, res) => {
+router.post(['/workouts', '/workouts/'], async (req, res) => {
   const workout = await Workout.create(req.body);
   res.status(201).json(workout);
 });
