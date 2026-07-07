@@ -1,122 +1,56 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { Link, Route, Routes } from 'react-router-dom';
+import Activities from './components/Activities.jsx';
+import Leaderboard from './components/Leaderboard.jsx';
+import Teams from './components/Teams.jsx';
+import Users from './components/Users.jsx';
+import Workouts from './components/Workouts.jsx';
+import './App.css';
+
+function HomePage() {
+  return (
+    <div className="container py-4">
+      <div className="p-4 p-md-5 mb-4 bg-light rounded-3">
+        <h1 className="display-6 fw-bold">OctoFit Tracker</h1>
+        <p className="lead">A modern multi-tier fitness experience for teams, workouts, and leaderboards.</p>
+        <p className="text-muted">
+          Define VITE_CODESPACE_NAME in .env.local to use Codespaces URLs such as https://&lt;name&gt;-8000.app.github.dev/api/users/.
+        </p>
+      </div>
+      <div className="row g-3">
+        <div className="col-md-4"><div className="card h-100"><div className="card-body"><h2 className="h5">Users</h2><p className="text-muted">Explore members and profile data.</p><Link className="btn btn-outline-primary btn-sm" to="/users">Open users</Link></div></div></div>
+        <div className="col-md-4"><div className="card h-100"><div className="card-body"><h2 className="h5">Teams</h2><p className="text-muted">See groups and goals.</p><Link className="btn btn-outline-primary btn-sm" to="/teams">Open teams</Link></div></div></div>
+        <div className="col-md-4"><div className="card h-100"><div className="card-body"><h2 className="h5">Activities</h2><p className="text-muted">Review recent activity sessions.</p><Link className="btn btn-outline-primary btn-sm" to="/activities">Open activities</Link></div></div></div>
+      </div>
+    </div>
+  );
+}
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <div>
+      <nav className="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div className="container">
+          <Link className="navbar-brand" to="/">OctoFit</Link>
+          <div className="navbar-nav">
+            <Link className="nav-link" to="/">Home</Link>
+            <Link className="nav-link" to="/users">Users</Link>
+            <Link className="nav-link" to="/teams">Teams</Link>
+            <Link className="nav-link" to="/activities">Activities</Link>
+            <Link className="nav-link" to="/leaderboard">Leaderboard</Link>
+            <Link className="nav-link" to="/workouts">Workouts</Link>
+          </div>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      </nav>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/users" element={<Users />} />
+        <Route path="/teams" element={<Teams />} />
+        <Route path="/activities" element={<Activities />} />
+        <Route path="/leaderboard" element={<Leaderboard />} />
+        <Route path="/workouts" element={<Workouts />} />
+      </Routes>
+    </div>
+  );
 }
 
 export default App
